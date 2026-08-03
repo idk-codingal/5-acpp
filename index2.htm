@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Methods and Loops JavaScript assignment using Math methods, Date methods, loops, and switch statements."
+  />
+  <title>Infinity Number Lab | Methods and Loops</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap");
+
+    :root {
+      --bg: #050713;
+      --surface: rgba(13, 18, 45, 0.88);
+      --surface-solid: #0d122d;
+      --surface-soft: #151b42;
+      --text: #f7fbff;
+      --muted: #9faacd;
+      --cyan: #61edff;
+      --blue: #3f72ff;
+      --violet: #7c5cff;
+      --purple: #b54cff;
+      --green: #4ade80;
+      --yellow: #facc15;
+      --red: #fb7185;
+      --line: rgba(151, 179, 255, 0.19);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.44);
+      --glow: 0 0 35px rgba(97, 237, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(97, 237, 255, 0.15), transparent 27%),
+        radial-gradient(circle at 90% 14%, rgba(124, 92, 255, 0.17), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(181, 76, 255, 0.12), transparent 35%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.32;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 95%);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(97, 237, 255, 0.45);
+      outline-offset: 3px;
+    }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 34px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(97, 237, 255, 0.45);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #bffaff 0 8%, #61edff 9% 17%, #3f72ff 18% 39%, #090d29 40%);
+      box-shadow: var(--glow);
+      font-size: 1.05rem;
+    }
+
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px solid rgba(124, 92, 255, 0.36);
+      border-radius: 50%;
+    }
+
+    .assignment-badge {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(21, 27, 66, 0.72);
+      color: var(--cyan);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 365px;
+      display: grid;
+      place-items: center;
+      padding: 54px 30px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(8, 13, 36, 0.93), rgba(31, 20, 70, 0.81)),
+        radial-gradient(circle at center, rgba(97, 237, 255, 0.16), transparent 55%);
+      box-shadow: var(--shadow);
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "∞";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: -1;
+      transform: translate(-50%, -54%);
+      color: rgba(97, 237, 255, 0.065);
+      font-family: Georgia, serif;
+      font-size: min(39vw, 430px);
+      line-height: 1;
+      text-shadow: 0 0 55px rgba(97, 237, 255, 0.14);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      width: 610px;
+      height: 610px;
+      border: 1px solid rgba(97, 237, 255, 0.14);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 48px rgba(124, 92, 255, 0.04),
+        0 0 0 105px rgba(97, 237, 255, 0.024);
+      animation: spin 25s linear infinite;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 15px;
+      color: var(--cyan);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-label::before,
+    .hero-label::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(2.5rem, 7vw, 5.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: transparent;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), #a293ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(97, 237, 255, 0.25));
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: 21px auto 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: end;
+      margin: 28px 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .control-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: #dce6ff;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .control-group input {
+      width: 100%;
+      min-height: 45px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(6, 9, 25, 0.78);
+      color: var(--text);
+      outline: none;
+    }
+
+    .control-group input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(97, 237, 255, 0.1);
+    }
+
+    .button {
+      min-height: 45px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      color: white;
+      box-shadow: 0 11px 24px rgba(63, 114, 255, 0.28);
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(97, 237, 255, 0.26);
+      background: rgba(97, 237, 255, 0.08);
+      color: var(--cyan);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .card-large {
+      grid-column: span 7;
+    }
+
+    .card-small {
+      grid-column: span 5;
+    }
+
+    .card-half {
+      grid-column: span 6;
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 23px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(97, 237, 255, 0.05), transparent);
+    }
+
+    .card-header h2 {
+      margin: 0 0 5px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.02rem;
+      letter-spacing: -0.015em;
+    }
+
+    .card-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .method-pill {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border: 1px solid rgba(97, 237, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(97, 237, 255, 0.075);
+      color: var(--cyan);
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .card-body {
+      padding: 22px 23px 24px;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .number-chip {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 66px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:
+        linear-gradient(145deg, rgba(97, 237, 255, 0.09), rgba(124, 92, 255, 0.07)),
+        rgba(8, 12, 31, 0.75);
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: inset 0 0 18px rgba(97, 237, 255, 0.035);
+      animation: reveal 300ms ease both;
+    }
+
+    .number-chip::after {
+      content: attr(data-index);
+      position: absolute;
+      right: 7px;
+      bottom: 5px;
+      color: #65719a;
+      font-family: Inter, sans-serif;
+      font-size: 0.59rem;
+      font-weight: 700;
+    }
+
+    .date-display {
+      padding: 22px;
+      border: 1px solid rgba(97, 237, 255, 0.18);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(97, 237, 255, 0.11), transparent 42%),
+        rgba(8, 12, 31, 0.72);
+    }
+
+    .date-main {
+      margin: 0 0 8px;
+      color: var(--cyan);
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .date-secondary {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .rounding-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .round-box {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(8, 12, 31, 0.72);
+    }
+
+    .round-box span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .round-box strong {
+      color: #fff;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.45rem;
+    }
+
+    .switch-result {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 116px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(8, 12, 31, 0.72);
+    }
+
+    .switch-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      box-shadow: 0 0 30px rgba(63, 114, 255, 0.28);
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .switch-copy h3 {
+      margin: 0 0 5px;
+      font-size: 1.08rem;
+    }
+
+    .switch-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.88rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(8, 12, 31, 0.72);
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stat-box strong {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .code-block {
+      overflow-x: auto;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #03050d;
+      color: #c5d2f5;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.77rem;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    .code-title {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--cyan);
+      font-family: Inter, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .log-box {
+      min-height: 120px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #02040a;
+      color: #b8c7ef;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.8rem;
+      line-height: 1.75;
+    }
+
+    .log-line {
+      border-bottom: 1px dashed rgba(151, 179, 255, 0.12);
+      padding: 3px 0;
+    }
+
+    .log-time {
+      color: #67749b;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    body.infinity-active .hero,
+    body.infinity-active .card,
+    body.infinity-active .controls {
+      box-shadow:
+        0 0 0 1px rgba(97, 237, 255, 0.13),
+        0 0 56px rgba(97, 237, 255, 0.18),
+        0 28px 80px rgba(0, 0, 0, 0.48);
+    }
+
+    body.infinity-active .hero {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%,
+      100% {
+        filter: saturate(1) brightness(1);
+      }
+      50% {
+        filter: saturate(1.28) brightness(1.12);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .card-large,
+      .card-small,
+      .card-half {
+        grid-column: 1 / -1;
+      }
+
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .control-group {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page-shell {
+        width: min(100% - 20px, 1180px);
+        padding-top: 18px;
+      }
+
+      .assignment-badge {
+        display: none;
+      }
+
+      .hero {
+        min-height: 340px;
+        padding: 44px 19px;
+        border-radius: 22px;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .control-group {
+        grid-column: auto;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .number-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .rounding-grid,
+      .stats-grid,
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        border-radius: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">∞</div>
+        <span>INFINITY NUMBER LAB</span>
+      </div>
+
+      <div class="assignment-badge">Methods · Loops · Switches</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-label">JavaScript Assignment</span>
+        <h1><span>Methods & Loops</span></h1>
+        <p>
+          Generate random numbers, display the current date, round decimal values,
+          analyze results with loops, and classify a number using a switch statement.
+        </p>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Number generator controls">
+      <div class="control-group">
+        <label for="numberCount">How many unique random numbers?</label>
+        <input id="numberCount" type="number" min="3" max="20" value="10" />
+      </div>
+
+      <button id="generateButton" class="button button-primary" type="button">
+        Generate Results
+      </button>
+
+      <button id="infinityButton" class="button button-secondary" type="button">
+        Activate Infinity
+      </button>
+    </section>
+
+    <main class="dashboard">
+      <section class="card card-large">
+        <div class="card-header">
+          <div>
+            <h2>Random Number Set</h2>
+            <p>Unique integers from 1 to 100 created with a do...while loop.</p>
+          </div>
+          <span class="method-pill">Math.random()</span>
+        </div>
+
+        <div class="card-body">
+          <div id="numberGrid" class="number-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="card card-small">
+        <div class="card-header">
+          <div>
+            <h2>Current Date & Time</h2>
+            <p>Built with the JavaScript Date object and date methods.</p>
+          </div>
+          <span class="method-pill">new Date()</span>
+        </div>
+
+        <div class="card-body">
+          <div class="date-display">
+            <h3 id="currentDate" class="date-main">Loading date...</h3>
+            <p id="currentTime" class="date-secondary"></p>
+            <p id="dateDetails" class="date-secondary"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-half">
+        <div class="card-header">
+          <div>
+            <h2>Rounded Random Number</h2>
+            <p>Compare Math.round(), Math.floor(), and Math.ceil().</p>
+          </div>
+          <span class="method-pill">Math methods</span>
+        </div>
+
+        <div class="card-body">
+          <div class="rounding-grid">
+            <div class="round-box">
+              <span>Original decimal</span>
+              <strong id="originalDecimal">0.00</strong>
+            </div>
+            <div class="round-box">
+              <span>Math.round()</span>
+              <strong id="roundedNumber">0</strong>
+            </div>
+            <div class="round-box">
+              <span>Math.floor()</span>
+              <strong id="floorNumber">0</strong>
+            </div>
+            <div class="round-box">
+              <span>Math.ceil()</span>
+              <strong id="ceilNumber">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-half">
+        <div class="card-header">
+          <div>
+            <h2>Switch Classification</h2>
+            <p>A switch statement classifies the rounded random number.</p>
+          </div>
+          <span class="method-pill">switch</span>
+        </div>
+
+        <div class="card-body">
+          <div class="switch-result">
+            <div id="switchIcon" class="switch-icon">?</div>
+            <div class="switch-copy">
+              <h3 id="switchTitle">Waiting for a number</h3>
+              <p id="switchDescription">Generate results to classify the rounded value.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <div class="card-header">
+          <div>
+            <h2>Loop Analysis</h2>
+            <p>A for loop and a while loop calculate information about the number set.</p>
+          </div>
+          <span class="method-pill">for + while</span>
+        </div>
+
+        <div class="card-body">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span>Sum</span>
+              <strong id="sumValue">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Average</span>
+              <strong id="averageValue">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Even Numbers</span>
+              <strong id="evenValue">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Odd Numbers</span>
+              <strong id="oddValue">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <div class="card-header">
+          <div>
+            <h2>Code Concepts Used</h2>
+            <p>These examples show the main methods, loops, and switch statement.</p>
+          </div>
+          <span class="method-pill">assignment evidence</span>
+        </div>
+
+        <div class="card-body">
+          <div class="code-grid">
+            <div class="code-block"><span class="code-title">For loop</span>let sum = 0;
+
+for (let i = 0; i &lt; numbers.length; i++) {
+  sum += numbers[i];
+}</div>
+
+            <div class="code-block"><span class="code-title">While loop</span>let index = 0;
+let evenCount = 0;
+
+while (index &lt; numbers.length) {
+  if (numbers[index] % 2 === 0) {
+    evenCount++;
+  }
+  index++;
+}</div>
+
+            <div class="code-block"><span class="code-title">Do...while loop</span>do {
+  number = Math.floor(
+    Math.random() * 100
+  ) + 1;
+} while (numbers.includes(number));</div>
+
+            <div class="code-block"><span class="code-title">Switch statement</span>switch (range) {
+  case 1:
+    message = "Low";
+    break;
+  case 2:
+    message = "Medium";
+    break;
+  default:
+    message = "High";
+}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <div class="card-header">
+          <div>
+            <h2>Program Output Log</h2>
+            <p>Each run prints a summary to the page and the browser console.</p>
+          </div>
+          <span class="method-pill">console.log()</span>
+        </div>
+
+        <div class="card-body">
+          <div id="outputLog" class="log-box" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Methods and Loops assignment · HTML, CSS, and JavaScript combined into one file
+    </footer>
+  </div>
+
+  <script>
+    const numberGrid = document.getElementById("numberGrid");
+    const outputLog = document.getElementById("outputLog");
+    const generateButton = document.getElementById("generateButton");
+    const infinityButton = document.getElementById("infinityButton");
+    const numberCountInput = document.getElementById("numberCount");
+
+    let infinityActive = false;
+
+    // This function uses a do...while loop to avoid duplicate numbers.
+    function createUniqueRandomNumbers(amount) {
+      const numbers = [];
+
+      while (numbers.length < amount) {
+        let randomNumber;
+
+        do {
+          randomNumber = Math.floor(Math.random() * 100) + 1;
+        } while (numbers.includes(randomNumber));
+
+        numbers.push(randomNumber);
+      }
+
+      return numbers;
+    }
+
+    // This function displays the random numbers using a for loop.
+    function displayNumbers(numbers) {
+      numberGrid.innerHTML = "";
+
+      for (let index = 0; index < numbers.length; index++) {
+        const chip = document.createElement("div");
+        chip.className = "number-chip";
+        chip.textContent = numbers[index];
+        chip.dataset.index = "#" + (index + 1);
+        chip.style.animationDelay = index * 35 + "ms";
+        numberGrid.appendChild(chip);
+      }
+    }
+
+    // This function analyzes the set using both a for loop and a while loop.
+    function analyzeNumbers(numbers) {
+      let sum = 0;
+
+      // FOR LOOP: calculate the sum.
+      for (let index = 0; index < numbers.length; index++) {
+        sum += numbers[index];
+      }
+
+      let position = 0;
+      let evenCount = 0;
+
+      // WHILE LOOP: count even numbers.
+      while (position < numbers.length) {
+        if (numbers[position] % 2 === 0) {
+          evenCount++;
+        }
+
+        position++;
+      }
+
+      const oddCount = numbers.length - evenCount;
+      const average = sum / numbers.length;
+
+      return {
+        sum: sum,
+        average: average,
+        evenCount: evenCount,
+        oddCount: oddCount
+      };
+    }
+
+    // This function uses a switch statement to classify a number.
+    function classifyNumber(number) {
+      let range;
+
+      if (number <= 25) {
+        range = 1;
+      } else if (number <= 50) {
+        range = 2;
+      } else if (number <= 75) {
+        range = 3;
+      } else {
+        range = 4;
+      }
+
+      let result;
+
+      switch (range) {
+        case 1:
+          result = {
+            title: "Low Range",
+            description: number + " is between 1 and 25.",
+            symbol: "L",
+            color: "#4ade80"
+          };
+          break;
+
+        case 2:
+          result = {
+            title: "Medium Range",
+            description: number + " is between 26 and 50.",
+            symbol: "M",
+            color: "#61edff"
+          };
+          break;
+
+        case 3:
+          result = {
+            title: "High Range",
+            description: number + " is between 51 and 75.",
+            symbol: "H",
+            color: "#facc15"
+          };
+          break;
+
+        default:
+          result = {
+            title: "Extreme Range",
+            description: number + " is between 76 and 100.",
+            symbol: "X",
+            color: "#fb7185"
+          };
+      }
+
+      return result;
+    }
+
+    // This function demonstrates the Date object and its built-in methods.
+    function updateDateAndTime() {
+      const now = new Date();
+
+      const formattedDate = now.toLocaleDateString("en-CA", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const formattedTime = now.toLocaleTimeString("en-CA", {
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      const details =
+        "Month index: " +
+        now.getMonth() +
+        " · Day number: " +
+        now.getDate() +
+        " · Full year: " +
+        now.getFullYear();
+
+      document.getElementById("currentDate").textContent = formattedDate;
+      document.getElementById("currentTime").textContent =
+        "Current time: " + formattedTime;
+      document.getElementById("dateDetails").textContent = details;
+    }
+
+    function addLog(message) {
+      const line = document.createElement("div");
+      line.className = "log-line";
+
+      const currentTime = new Date().toLocaleTimeString();
+      line.innerHTML =
+        '<span class="log-time">[' +
+        currentTime +
+        "]</span> " +
+        message;
+
+      outputLog.prepend(line);
+    }
+
+    function generateResults() {
+      let amount = Number(numberCountInput.value);
+
+      if (!Number.isInteger(amount) || amount < 3) {
+        amount = 3;
+      }
+
+      if (amount > 20) {
+        amount = 20;
+      }
+
+      numberCountInput.value = amount;
+
+      const numbers = createUniqueRandomNumbers(amount);
+      displayNumbers(numbers);
+
+      // Create a random decimal between 1 and 100.
+      const randomDecimal = Math.random() * 99 + 1;
+
+      const rounded = Math.round(randomDecimal);
+      const floored = Math.floor(randomDecimal);
+      const ceiled = Math.ceil(randomDecimal);
+
+      document.getElementById("originalDecimal").textContent =
+        randomDecimal.toFixed(2);
+      document.getElementById("roundedNumber").textContent = rounded;
+      document.getElementById("floorNumber").textContent = floored;
+      document.getElementById("ceilNumber").textContent = ceiled;
+
+      const classification = classifyNumber(rounded);
+
+      const switchIcon = document.getElementById("switchIcon");
+      switchIcon.textContent = classification.symbol;
+      switchIcon.style.background =
+        "linear-gradient(135deg, " +
+        classification.color +
+        ", #7c5cff)";
+
+      document.getElementById("switchTitle").textContent =
+        classification.title;
+      document.getElementById("switchDescription").textContent =
+        classification.description;
+
+      const analysis = analyzeNumbers(numbers);
+
+      document.getElementById("sumValue").textContent = analysis.sum;
+      document.getElementById("averageValue").textContent =
+        analysis.average.toFixed(2);
+      document.getElementById("evenValue").textContent = analysis.evenCount;
+      document.getElementById("oddValue").textContent = analysis.oddCount;
+
+      updateDateAndTime();
+
+      const logMessage =
+        "Generated [" +
+        numbers.join(", ") +
+        "] | Rounded decimal: " +
+        randomDecimal.toFixed(2) +
+        " → " +
+        rounded +
+        " | Category: " +
+        classification.title;
+
+      addLog(logMessage);
+
+      console.log("Random number set:", numbers);
+      console.log("Current date:", new Date());
+      console.log("Original decimal:", randomDecimal);
+      console.log("Math.round():", rounded);
+      console.log("Math.floor():", floored);
+      console.log("Math.ceil():", ceiled);
+      console.log("Loop analysis:", analysis);
+      console.log("Switch classification:", classification.title);
+    }
+
+    generateButton.addEventListener("click", generateResults);
+
+    numberCountInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        generateResults();
+      }
+    });
+
+    infinityButton.addEventListener("click", function () {
+      infinityActive = !infinityActive;
+      document.body.classList.toggle("infinity-active", infinityActive);
+
+      infinityButton.textContent = infinityActive
+        ? "Deactivate Infinity"
+        : "Activate Infinity";
+
+      addLog(
+        infinityActive
+          ? "Infinity visual mode activated."
+          : "Infinity visual mode deactivated."
+      );
+    });
+
+    // Keep the time current.
+    setInterval(updateDateAndTime, 1000);
+
+    // Run the program once when the page opens.
+    updateDateAndTime();
+    generateResults();
+  </script>
+</body>
+</html>

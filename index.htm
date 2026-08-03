@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gojo-themed favourite person profile using JavaScript objects." />
+  <title>Gojo Profile | JavaScript Objects Project</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap");
+
+    :root {
+      --bg: #050713;
+      --surface: rgba(13, 18, 45, 0.82);
+      --surface-solid: #0d122d;
+      --surface-soft: #151b42;
+      --text: #f6fbff;
+      --muted: #9ca8cf;
+      --blue: #5ee7ff;
+      --blue-strong: #18bff2;
+      --violet: #7c5cff;
+      --purple: #b84cff;
+      --line: rgba(151, 179, 255, 0.19);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+      --glow: 0 0 32px rgba(94, 231, 255, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(94, 231, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(124, 92, 255, 0.18), transparent 26%),
+        radial-gradient(circle at 50% 100%, rgba(184, 76, 255, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+
+    button, input, textarea { font: inherit; }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(94, 231, 255, 0.45);
+      outline-offset: 3px;
+    }
+
+    .page-shell {
+      width: min(1160px, calc(100% - 34px));
+      margin: 0 auto;
+      padding: 30px 0 60px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(94, 231, 255, 0.45);
+      border-radius: 50%;
+      background: radial-gradient(circle, #7cf4ff 0 13%, #3e65ff 14% 38%, #0a0f2c 39% 100%);
+      box-shadow: var(--glow);
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: 50%;
+    }
+
+    .assignment-badge {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(21, 27, 66, 0.72);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+      padding: 58px 30px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(8, 13, 36, 0.92), rgba(28, 20, 67, 0.78)),
+        radial-gradient(circle at center, rgba(94, 231, 255, 0.16), transparent 55%);
+      box-shadow: var(--shadow);
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "∞";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -53%);
+      z-index: -1;
+      color: rgba(94, 231, 255, 0.07);
+      font-family: Georgia, serif;
+      font-size: min(40vw, 430px);
+      line-height: 1;
+      text-shadow: 0 0 55px rgba(94, 231, 255, 0.15);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(94, 231, 255, 0.14);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 48px rgba(124, 92, 255, 0.045),
+        0 0 0 105px rgba(94, 231, 255, 0.025);
+      animation: spin 24s linear infinite;
+      z-index: -2;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 16px;
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-label::before,
+    .hero-label::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(2.7rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: transparent;
+      background: linear-gradient(90deg, #ffffff, var(--blue), #9f8cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(94, 231, 255, 0.24));
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .panel-header {
+      padding: 23px 25px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(94, 231, 255, 0.055), transparent);
+    }
+
+    .panel-header h2 {
+      margin: 0 0 6px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .form-body { padding: 23px 25px 28px; }
+
+    .form-group { margin-bottom: 17px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: #dbe5ff;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(6, 9, 25, 0.72);
+      color: var(--text);
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    .form-group textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #687398; }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      background: rgba(6, 9, 25, 0.92);
+      box-shadow: 0 0 0 4px rgba(94, 231, 255, 0.1);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 5px;
+    }
+
+    .button {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--blue-strong), var(--violet));
+      color: white;
+      box-shadow: 0 11px 24px rgba(63, 97, 255, 0.27);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .button-infinity {
+      border: 1px solid rgba(94, 231, 255, 0.28);
+      background: rgba(94, 231, 255, 0.08);
+      color: var(--blue);
+    }
+
+    .profile-card { min-height: 100%; }
+
+    .profile-cover {
+      position: relative;
+      height: 178px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(94, 231, 255, 0.42), transparent 8%),
+        radial-gradient(circle at 50% 50%, transparent 0 16%, rgba(94, 231, 255, 0.14) 17% 18%, transparent 19%),
+        linear-gradient(135deg, #0b143b, #30206c 55%, #091329);
+    }
+
+    .profile-cover::before,
+    .profile-cover::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(94, 231, 255, 0.22);
+    }
+
+    .profile-cover::before {
+      width: 250px;
+      height: 250px;
+      box-shadow: 0 0 50px rgba(94, 231, 255, 0.14);
+    }
+
+    .profile-cover::after {
+      width: 390px;
+      height: 390px;
+      border-color: rgba(124, 92, 255, 0.15);
+    }
+
+    .profile-body { padding: 0 30px 32px; }
+
+    .avatar-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      margin-top: -66px;
+    }
+
+    .avatar-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--blue), var(--violet), var(--purple), var(--blue));
+      animation: spin 5s linear infinite;
+      filter: drop-shadow(0 0 13px rgba(94, 231, 255, 0.42));
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 128px;
+      height: 128px;
+      border: 5px solid var(--surface-solid);
+      border-radius: 50%;
+      object-fit: cover;
+      background: #080b1c;
+    }
+
+    .profile-name {
+      margin: 20px 0 6px;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .profile-role {
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-weight: 850;
+      line-height: 1.5;
+    }
+
+    .profile-quote {
+      position: relative;
+      margin-bottom: 24px;
+      padding: 18px 20px 18px 23px;
+      border: 1px solid rgba(94, 231, 255, 0.18);
+      border-left: 4px solid var(--blue);
+      border-radius: 13px;
+      background: linear-gradient(90deg, rgba(94, 231, 255, 0.095), rgba(124, 92, 255, 0.045));
+      color: #dffaff;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-bottom: 23px;
+    }
+
+    .info-box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(12, 17, 43, 0.78);
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.69rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .info-value {
+      color: #f5f8ff;
+      font-weight: 750;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .about-box {
+      padding: 20px;
+      border: 1px solid rgba(124, 92, 255, 0.25);
+      border-radius: 15px;
+      background:
+        linear-gradient(135deg, rgba(124, 92, 255, 0.14), rgba(94, 231, 255, 0.07));
+      color: #dfe7ff;
+      line-height: 1.72;
+    }
+
+    .about-box h3 {
+      margin: 0 0 8px;
+      color: white;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1rem;
+    }
+
+    .about-box p { margin: 0; }
+
+    .code-note {
+      margin-top: 24px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #03050d;
+      color: #b7c4e9;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+
+    .code-note strong { color: var(--blue); }
+
+    .footer {
+      margin-top: 30px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    body.infinity-active .hero,
+    body.infinity-active .panel {
+      box-shadow:
+        0 0 0 1px rgba(94, 231, 255, 0.14),
+        0 0 55px rgba(94, 231, 255, 0.18),
+        0 28px 80px rgba(0, 0, 0, 0.48);
+    }
+
+    body.infinity-active .profile-cover {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    body.infinity-active .brand-icon,
+    body.infinity-active .avatar-wrap::before {
+      animation-duration: 1.5s;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: saturate(1) brightness(1); }
+      50% { filter: saturate(1.35) brightness(1.16); }
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        width: min(100% - 20px, 1160px);
+        padding-top: 18px;
+      }
+
+      .assignment-badge { display: none; }
+
+      .hero {
+        min-height: 350px;
+        padding: 45px 20px;
+        border-radius: 22px;
+      }
+
+      .panel { border-radius: 18px; }
+
+      .profile-body { padding: 0 20px 25px; }
+
+      .profile-grid { grid-template-columns: 1fr; }
+
+      .button {
+        flex: 1 1 150px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">∞</div>
+        <span>LIMITLESS PROFILE</span>
+      </div>
+      <div class="assignment-badge">JavaScript Objects Project</div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-label">My Favourite Person / Character</span>
+        <h1><span>Satoru Gojo</span></h1>
+        <p>
+          A Gojo-inspired profile webpage that stores character information
+          inside a JavaScript object and displays its properties using dot
+          notation and bracket notation.
+        </p>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Edit Character Data</h2>
+          <p>Change the values below, then update the profile object.</p>
+        </div>
+
+        <form id="profileForm" class="form-body">
+          <div class="form-group">
+            <label for="name">Character Name</label>
+            <input id="name" type="text" value="Satoru Gojo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="role">Role</label>
+            <input id="role" type="text" value="Special Grade Jujutsu Sorcerer and Teacher" required />
+          </div>
+
+          <div class="form-group">
+            <label for="origin">Origin</label>
+            <input id="origin" type="text" value="Japan" />
+          </div>
+
+          <div class="form-group">
+            <label for="achievement">Signature Ability</label>
+            <input id="achievement" type="text" value="Master of the Limitless and Six Eyes" />
+          </div>
+
+          <div class="form-group">
+            <label for="quality">Best Quality</label>
+            <input id="quality" type="text" value="Confidence, power, and devotion to his students" />
+          </div>
+
+          <div class="form-group">
+            <label for="quote">Favourite Quote</label>
+            <textarea id="quote">Throughout heaven and earth, I alone am the honored one.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Why Gojo Is My Favourite</label>
+            <textarea id="reason">Gojo is my favourite because he combines overwhelming strength with humour, confidence, and genuine care for the next generation of sorcerers.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="image">Optional Image URL</label>
+            <input
+              id="image"
+              type="url"
+              placeholder="Leave blank to use the built-in Gojo-inspired avatar"
+            />
+          </div>
+
+          <div class="button-row">
+            <button class="button button-primary" type="submit">Update Profile</button>
+            <button class="button button-secondary" id="resetButton" type="button">Reset Gojo Profile</button>
+            <button class="button button-infinity" id="infinityButton" type="button">Activate Infinity</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel profile-card" aria-live="polite">
+        <div class="profile-cover"></div>
+
+        <div class="profile-body">
+          <div class="avatar-wrap">
+            <img id="profileImage" class="avatar" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%0A%20%20%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2242%25%22%20r%3D%2270%25%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2363e6ff%22/%3E%0A%20%20%20%20%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%234f46e5%22/%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23090b22%22/%3E%0A%20%20%3C/radialGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22coat%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%3Cstop%20stop-color%3D%22%23151a3c%22/%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050713%22/%3E%0A%20%20%3C/linearGradient%3E%0A%20%20%3Cfilter%20id%3D%22glow%22%3E%0A%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%229%22%20result%3D%22b%22/%3E%0A%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22/%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22/%3E%3C/feMerge%3E%0A%20%20%3C/filter%3E%0A%3C/defs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%3Cg%20opacity%3D%22.28%22%20fill%3D%22none%22%20stroke%3D%22%23bff7ff%22%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22218%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22245%22%20stroke-width%3D%221%22/%3E%0A%20%20%3Cpath%20d%3D%22M70%20300c85-130%20160-170%20230-170s145%2040%20230%20170c-85%20130-160%20170-230%20170S155%20430%2070%20300Z%22%20stroke-width%3D%222%22/%3E%0A%3C/g%3E%0A%3Cg%20transform%3D%22translate%280%2C12%29%22%3E%0A%20%20%3Cpath%20d%3D%22M118%20600c24-143%2094-211%20182-211s158%2068%20182%20211%22%20fill%3D%22url%28%23coat%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M202%20427c25%2031%2061%2047%2098%2047s73-16%2098-47l-20-43H222Z%22%20fill%3D%22%230a0d22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22285%22%20rx%3D%22118%22%20ry%3D%22142%22%20fill%3D%22%23f3d6c9%22/%3E%0A%20%20%3Cpath%20d%3D%22M184%20261c4-129%2067-184%20126-184%2062%200%20120%2051%20111%20187-15-78-48-91-66-105-31%2035-82%2054-171%20102Z%22%20fill%3D%22%23f8fbff%22/%3E%0A%20%20%3Cpath%20d%3D%22M183%20229c-2-50%2018-119%2074-154-5%2026-1%2042%2010%2058%207-38%2024-70%2058-92-5%2026%201%2048%2016%2065%2016-25%2036-42%2062-50-6%2028-1%2050%2014%2070%2029%2034%2018%2088%207%20114-15-74-62-101-121-101-48%200-88%2018-120%2090Z%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%22176%22%20y%3D%22235%22%20width%3D%22248%22%20height%3D%2276%22%20rx%3D%2236%22%20fill%3D%22%23070912%22/%3E%0A%20%20%3Cpath%20d%3D%22M197%20253c60-22%20144-22%20206%200%22%20fill%3D%22none%22%20stroke%3D%22%23252b50%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M247%20343c31%2018%2076%2018%20106%200%22%20fill%3D%22none%22%20stroke%3D%22%23a95d63%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M211%20391c28%2031%2057%2046%2089%2046s61-15%2089-46%22%20fill%3D%22%23050713%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22271%22%20r%3D%2212%22%20fill%3D%22%235ef1ff%22%20filter%3D%22url%28%23glow%29%22%20opacity%3D%22.8%22/%3E%0A%3C/g%3E%0A%3Cg%20filter%3D%22url%28%23glow%29%22%20fill%3D%22none%22%20stroke%3D%22%237cf4ff%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M100%20130c65-60%20135-90%20200-90%22%20stroke-width%3D%227%22%20opacity%3D%22.55%22/%3E%0A%20%20%3Cpath%20d%3D%22M480%20468c-50%2058-110%2088-180%2092%22%20stroke-width%3D%227%22%20opacity%3D%22.5%22/%3E%0A%3C/g%3E%0A%3C/svg%3E" alt="Gojo-inspired profile portrait" />
+          </div>
+
+          <h2 id="profileName" class="profile-name">Satoru Gojo</h2>
+          <div id="profileRole" class="profile-role">Special Grade Jujutsu Sorcerer and Teacher</div>
+
+          <div id="profileQuote" class="profile-quote">
+            “Throughout heaven and earth, I alone am the honored one.”
+          </div>
+
+          <div class="profile-grid">
+            <div class="info-box">
+              <span class="info-label">Origin</span>
+              <div id="profileOrigin" class="info-value">Japan</div>
+            </div>
+
+            <div class="info-box">
+              <span class="info-label">Signature Ability</span>
+              <div id="profileAchievement" class="info-value">Master of the Limitless and Six Eyes</div>
+            </div>
+
+            <div class="info-box">
+              <span class="info-label">Best Quality</span>
+              <div id="profileQuality" class="info-value">Confidence, power, and devotion to his students</div>
+            </div>
+
+            <div class="info-box">
+              <span class="info-label">Object Property Count</span>
+              <div id="propertyCount" class="info-value">8 properties</div>
+            </div>
+          </div>
+
+          <div class="about-box">
+            <h3>Why Gojo is my favourite</h3>
+            <p id="profileReason">
+              Gojo is my favourite because he combines overwhelming strength with humour,
+              confidence, and genuine care for the next generation of sorcerers.
+            </p>
+          </div>
+
+          <div class="code-note">
+            <strong>Dot notation:</strong> favouritePerson.name<br />
+            <strong>Bracket notation:</strong> favouritePerson["signatureAbility"]
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Gojo-themed JavaScript object assignment · HTML, CSS, and JavaScript in one file
+    </footer>
+  </div>
+
+  <script>
+    const GOJO_AVATAR = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22600%22%20height%3D%22600%22%20viewBox%3D%220%200%20600%20600%22%3E%0A%3Cdefs%3E%0A%20%20%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2242%25%22%20r%3D%2270%25%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2363e6ff%22/%3E%0A%20%20%20%20%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%234f46e5%22/%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23090b22%22/%3E%0A%20%20%3C/radialGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22coat%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%3Cstop%20stop-color%3D%22%23151a3c%22/%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050713%22/%3E%0A%20%20%3C/linearGradient%3E%0A%20%20%3Cfilter%20id%3D%22glow%22%3E%0A%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%229%22%20result%3D%22b%22/%3E%0A%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22/%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22/%3E%3C/feMerge%3E%0A%20%20%3C/filter%3E%0A%3C/defs%3E%0A%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22url%28%23bg%29%22/%3E%0A%3Cg%20opacity%3D%22.28%22%20fill%3D%22none%22%20stroke%3D%22%23bff7ff%22%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22218%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22245%22%20stroke-width%3D%221%22/%3E%0A%20%20%3Cpath%20d%3D%22M70%20300c85-130%20160-170%20230-170s145%2040%20230%20170c-85%20130-160%20170-230%20170S155%20430%2070%20300Z%22%20stroke-width%3D%222%22/%3E%0A%3C/g%3E%0A%3Cg%20transform%3D%22translate%280%2C12%29%22%3E%0A%20%20%3Cpath%20d%3D%22M118%20600c24-143%2094-211%20182-211s158%2068%20182%20211%22%20fill%3D%22url%28%23coat%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M202%20427c25%2031%2061%2047%2098%2047s73-16%2098-47l-20-43H222Z%22%20fill%3D%22%230a0d22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22300%22%20cy%3D%22285%22%20rx%3D%22118%22%20ry%3D%22142%22%20fill%3D%22%23f3d6c9%22/%3E%0A%20%20%3Cpath%20d%3D%22M184%20261c4-129%2067-184%20126-184%2062%200%20120%2051%20111%20187-15-78-48-91-66-105-31%2035-82%2054-171%20102Z%22%20fill%3D%22%23f8fbff%22/%3E%0A%20%20%3Cpath%20d%3D%22M183%20229c-2-50%2018-119%2074-154-5%2026-1%2042%2010%2058%207-38%2024-70%2058-92-5%2026%201%2048%2016%2065%2016-25%2036-42%2062-50-6%2028-1%2050%2014%2070%2029%2034%2018%2088%207%20114-15-74-62-101-121-101-48%200-88%2018-120%2090Z%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%22176%22%20y%3D%22235%22%20width%3D%22248%22%20height%3D%2276%22%20rx%3D%2236%22%20fill%3D%22%23070912%22/%3E%0A%20%20%3Cpath%20d%3D%22M197%20253c60-22%20144-22%20206%200%22%20fill%3D%22none%22%20stroke%3D%22%23252b50%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M247%20343c31%2018%2076%2018%20106%200%22%20fill%3D%22none%22%20stroke%3D%22%23a95d63%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M211%20391c28%2031%2057%2046%2089%2046s61-15%2089-46%22%20fill%3D%22%23050713%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22271%22%20r%3D%2212%22%20fill%3D%22%235ef1ff%22%20filter%3D%22url%28%23glow%29%22%20opacity%3D%22.8%22/%3E%0A%3C/g%3E%0A%3Cg%20filter%3D%22url%28%23glow%29%22%20fill%3D%22none%22%20stroke%3D%22%237cf4ff%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M100%20130c65-60%20135-90%20200-90%22%20stroke-width%3D%227%22%20opacity%3D%22.55%22/%3E%0A%20%20%3Cpath%20d%3D%22M480%20468c-50%2058-110%2088-180%2092%22%20stroke-width%3D%227%22%20opacity%3D%22.5%22/%3E%0A%3C/g%3E%0A%3C/svg%3E';
+
+    const defaultPerson = {
+      name: "Satoru Gojo",
+      role: "Special Grade Jujutsu Sorcerer and Teacher",
+      origin: "Japan",
+      signatureAbility: "Master of the Limitless and Six Eyes",
+      quality: "Confidence, power, and devotion to his students",
+      quote: "Throughout heaven and earth, I alone am the honored one.",
+      reason:
+        "Gojo is my favourite because he combines overwhelming strength with humour, confidence, and genuine care for the next generation of sorcerers.",
+      image: GOJO_AVATAR
+    };
+
+    let favouritePerson = { ...defaultPerson };
+    let infinityActive = false;
+
+    const form = document.getElementById("profileForm");
+    const resetButton = document.getElementById("resetButton");
+    const infinityButton = document.getElementById("infinityButton");
+
+    function displayProfile() {
+      // Dot notation examples
+      document.getElementById("profileName").textContent = favouritePerson.name;
+      document.getElementById("profileRole").textContent = favouritePerson.role;
+      document.getElementById("profileOrigin").textContent = favouritePerson.origin;
+      document.getElementById("profileQuality").textContent = favouritePerson.quality;
+      document.getElementById("profileReason").textContent = favouritePerson.reason;
+
+      // Bracket notation examples
+      document.getElementById("profileAchievement").textContent =
+        favouritePerson["signatureAbility"];
+      document.getElementById("profileQuote").textContent =
+        `“${favouritePerson["quote"]}”`;
+      document.getElementById("profileImage").src =
+        favouritePerson["image"] || GOJO_AVATAR;
+
+      document.getElementById("profileImage").alt =
+        `${favouritePerson.name} profile portrait`;
+
+      document.getElementById("propertyCount").textContent =
+        `${Object.keys(favouritePerson).length} properties`;
+    }
+
+    function fillForm(person) {
+      document.getElementById("name").value = person.name;
+      document.getElementById("role").value = person.role;
+      document.getElementById("origin").value = person.origin;
+      document.getElementById("achievement").value = person.signatureAbility;
+      document.getElementById("quality").value = person.quality;
+      document.getElementById("quote").value = person.quote;
+      document.getElementById("reason").value = person.reason;
+      document.getElementById("image").value =
+        person.image === GOJO_AVATAR ? "" : person.image;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      favouritePerson = {
+        name: document.getElementById("name").value.trim(),
+        role: document.getElementById("role").value.trim(),
+        origin: document.getElementById("origin").value.trim(),
+        signatureAbility: document.getElementById("achievement").value.trim(),
+        quality: document.getElementById("quality").value.trim(),
+        quote: document.getElementById("quote").value.trim(),
+        reason: document.getElementById("reason").value.trim(),
+        image: document.getElementById("image").value.trim() || GOJO_AVATAR
+      };
+
+      displayProfile();
+    });
+
+    resetButton.addEventListener("click", function () {
+      favouritePerson = { ...defaultPerson };
+      fillForm(favouritePerson);
+      displayProfile();
+
+      infinityActive = false;
+      document.body.classList.remove("infinity-active");
+      infinityButton.textContent = "Activate Infinity";
+    });
+
+    infinityButton.addEventListener("click", function () {
+      infinityActive = !infinityActive;
+      document.body.classList.toggle("infinity-active", infinityActive);
+      infinityButton.textContent = infinityActive
+        ? "Deactivate Infinity"
+        : "Activate Infinity";
+    });
+
+    document.getElementById("profileImage").addEventListener("error", function () {
+      this.src = GOJO_AVATAR;
+    });
+
+    displayProfile();
+  </script>
+</body>
+</html>
